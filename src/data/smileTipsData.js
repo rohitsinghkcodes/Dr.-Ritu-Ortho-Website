@@ -1,0 +1,66 @@
+// Daily smile tips (#week): Monday to Saturday, in display order.
+// image: public/img/<image>-cut.webp, used for the tab face and the big character
+// label: small text under the day name in the tab
+// alt: alt text of the big character
+export const smileTipsData = [
+  {
+    image: "mon",
+    day: "Monday",
+    label: "Keep it clean",
+    title: "Brace yourself, it's Monday!",
+    tip: "Braces work best when they stay clean. Brush after every meal and keep a travel toothbrush in your school or office bag.",
+    do: "Brush after meals and use a small interdental brush around the brackets.",
+    skip: "Going to bed without brushing. Food trapped in braces can stain teeth.",
+    alt: "Boy in a blue patka with a giant braces grin",
+  },
+  {
+    image: "tue",
+    day: "Tuesday",
+    label: "Sore days",
+    title: "Still bracing… it's only Tuesday!",
+    tip: "Sore after a tune-up? That's normal for a day or two, then it settles.",
+    do: "Soft foods like khichdi, curd and idli, and something cool to soothe.",
+    skip: "Hard or chewy snacks until the soreness passes.",
+    alt: "Worried girl with braids and a huge braces grin",
+  },
+  {
+    image: "wed",
+    day: "Wednesday",
+    label: "Aligner rules",
+    title: "Halfway there! Align & shine",
+    tip: "Clear aligners only work while you wear them, so keep them in most of the day, as advised.",
+    do: "Take them out only to eat and brush, and rinse the trays when you do.",
+    skip: "Sipping sweet chai or juice with the trays still in.",
+    alt: "Woman in a blue sari giving a thumbs up with a clear-aligner smile",
+  },
+  {
+    image: "thu",
+    day: "Thursday",
+    label: "Mind the gap",
+    title: "Mindful gap, big smile!",
+    tip: "A gap between your teeth can often be closed with braces or aligners, at any age.",
+    do: "Ask about your gap at your next check-up.",
+    skip: "Assuming you're too old to fix it.",
+    alt: "Moustached uncle in a red shirt waving with a wide gappy grin",
+  },
+  {
+    image: "fri",
+    day: "Friday",
+    label: "Family check-ups",
+    title: "Holding it together… happy Friday!",
+    tip: "Whatever your age, your smile deserves regular check-ups.",
+    do: "Bring grandparents along for a check-up too.",
+    skip: "Putting off a visit because of age.",
+    alt: "Grandmother laughing while holding her dentures",
+  },
+  {
+    image: "sat",
+    day: "Saturday",
+    label: "Daily routine",
+    title: "Hold on tight… happy Saturday!",
+    tip: "The best way to keep the teeth you have is a simple daily routine.",
+    do: "Brush twice a day, floss, and keep your check-ups.",
+    skip: "Skipping check-ups because nothing hurts yet.",
+    alt: "Grandfather with a walking stick giving a thumbs up",
+  },
+];

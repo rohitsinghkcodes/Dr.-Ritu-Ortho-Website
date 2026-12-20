@@ -1,0 +1,29 @@
+.faq{background:var(--bp2);padding:50px 0 120px}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:48px;align-items:start}
+.faq .side{position:sticky;top:100px}
+.faq .side img{width:min(260px,70%);height:auto;margin-top:16px;filter:drop-shadow(0 18px 20px rgba(80,0,30,.2))}
+.faq .side p{color:var(--soft)}
+.faq details{background:#fff;border-radius:20px;margin-bottom:12px;box-shadow:0 10px 30px -20px rgba(150,30,80,.4)}
+.faq summary{font:700 17px/1.4 var(--font-plus-jakarta-sans),sans-serif;padding:20px 22px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:700 20px var(--font-plus-jakarta-sans),sans-serif;background:var(--yl);color:var(--ink);transition:transform .25s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--p);color:#fff}
+.faq details p{margin:0;padding:0 22px 20px;color:var(--soft)}
+/* Tablets and phones: one column; the thinking Dr. Ritu shrinks and stands
+   beside the heading instead of filling a screen above the questions.
+   The empty 1fr rows above and below keep the text centred next to her. */
+@media(max-width:920px){
+  .faq .wrap{grid-template-columns:minmax(0,1fr);gap:28px}
+  .faq .side{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-rows:1fr auto auto auto 1fr;column-gap:24px}
+  .faq .side .tag{grid-area:2/1;justify-self:start}
+  .faq .side h2{grid-area:3/1}
+  .faq .side p{grid-area:4/1;margin-bottom:0}
+  .faq .side img{grid-area:1/2/6/3;width:170px;margin:0;align-self:end}
+}
+@media(max-width:560px){
+  .faq{padding:40px 0 90px}
+  .faq .side{column-gap:12px}
+  .faq .side img{width:104px}
+  .faq summary{font-size:16px;padding:18px}
+  .faq details p{padding:0 18px 18px;font-size:16px}
+}

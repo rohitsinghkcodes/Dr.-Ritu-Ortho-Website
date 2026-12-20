@@ -1,0 +1,30 @@
+.plan{padding:110px 0 120px;overflow:hidden}
+.plan .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;align-items:center}
+.plan h2 b{color:var(--p);font-weight:400}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:34px 0 34px;position:relative}
+.st{text-align:center;position:relative}
+.st .ic{width:120px;height:120px;margin:0 auto 12px;border-radius:42% 58% 55% 45%/50% 45% 55% 50%;background:var(--bp);display:grid;place-items:center;position:relative}
+.st:nth-child(2) .ic{background:#fff3c4;border-radius:55% 45% 40% 60%/45% 55% 45% 55%}.st:nth-child(3) .ic{background:#dff5ee}
+.st .ic img{width:108px;height:108px;object-fit:contain;transition:transform .3s}.st:hover .ic img{transform:scale(1.08) rotate(-3deg)}
+.st b{display:block;font:400 19px/1.1 var(--font-luckiest-guy),sans-serif;letter-spacing:.6px}
+.st span{display:block;font-size:14px;color:var(--soft);line-height:1.45;margin-top:4px}
+.arrow{position:absolute;top:44px;width:22%;height:40px;pointer-events:none}
+.arrow.a1{left:23%}.arrow.a2{left:56%}
+.blobart{position:relative;height:520px}
+.blobart svg.b{position:absolute;inset:0;width:100%;height:100%}
+.blobart img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:96%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 20px 24px rgba(80,0,30,.25))}
+.blobart .lf{position:absolute;color:var(--p);opacity:.5}
+/* Tablets: one column; the blob keeps its shape instead of stretching wide */
+@media(max-width:920px){.plan .wrap{grid-template-columns:minmax(0,1fr)}.blobart{height:420px;width:100%;max-width:480px;margin:0 auto}.plan{padding:90px 0 110px}}
+/* Phones: each step becomes a row, picture on the left */
+@media(max-width:560px){
+  .plan{padding:64px 0 96px}
+  .steps{grid-template-columns:minmax(0,1fr);gap:14px;margin:24px 0 30px}
+  .arrow{display:none}
+  .st{display:grid;grid-template-columns:92px minmax(0,1fr);column-gap:16px;align-items:center;text-align:left}
+  .st .ic{grid-row:span 2;width:92px;height:92px;margin:0}
+  .st .ic img{width:84px;height:84px}
+  .st b{align-self:end}
+  .st span{align-self:start;margin-top:2px}
+  .blobart{height:340px;max-width:340px}
+}

@@ -1,0 +1,38 @@
+/* Family card overlapping the bottom of the hero. One white leaf-shaped card
+   (big rounded top-left and bottom-right corners): the family picture and
+   text on the left, and a soft-pink leaf panel on the right with the three
+   patient groups as white pills and the "All treatments" button. */
+.over{margin-top:-130px;position:relative;z-index:2}
+.combo{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:14px;align-items:stretch;background:#fff;border-radius:96px 28px 96px 28px;box-shadow:var(--sh);padding:14px}
+.card1{padding:20px 20px 20px 0;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:10px;align-items:center;position:relative;z-index:1;min-height:352px}
+.card1 .ch{align-self:end;margin:-90px 0 -34px 0;height:440px;display:flex;align-items:flex-end;justify-content:center}
+.card1 .ch img{height:100%;width:auto;max-width:100%;object-fit:contain;filter:drop-shadow(0 18px 20px rgba(80,0,30,.25))}
+.card1 h3{font-size:clamp(28px,3vw,36px);color:var(--ink)}
+.card1 p{color:var(--soft);font-size:15.5px;margin:0 0 22px}
+.panel{background:linear-gradient(160deg,var(--bp),var(--bp2));color:var(--ink);border-radius:64px 14px 82px 14px;padding:26px 30px;display:grid;gap:12px;align-content:center}
+.it{display:flex;gap:14px;align-items:center;background:#fff;border-radius:999px;padding:8px 24px 8px 8px;box-shadow:0 12px 22px -18px rgba(150,30,80,.5)}
+.it img{flex:none;width:58px;height:58px;border-radius:50%;object-fit:cover;object-position:50% 0;background:var(--yl);border:3px solid var(--bp);box-shadow:0 6px 12px -6px rgba(0,0,0,.3)}
+.it b{display:block;font:400 17px/1.15 var(--font-luckiest-guy),sans-serif;letter-spacing:.6px;color:var(--pd)}
+.it span{font-size:13.5px;color:var(--soft);line-height:1.4;display:block;margin-top:2px}
+.panel a{justify-self:start;margin-top:6px;display:inline-flex;align-items:center;gap:10px;color:#fff;background:var(--p);text-decoration:none;font:700 14px var(--font-plus-jakarta-sans),sans-serif;border-radius:999px;padding:8px 18px 8px 8px;box-shadow:0 5px 0 var(--pd);transition:transform .15s}
+.panel a:hover{transform:translateY(-2px)}
+.panel a i{width:26px;height:26px;border-radius:50%;background:var(--yl);color:var(--ink);display:grid;place-items:center;font-style:normal;font-weight:800}
+/* ── Tablets: picture and text on top, the pink panel below them with the
+   three groups side by side ───────────────────────────────────────────── */
+@media(max-width:920px){
+  .combo{grid-template-columns:minmax(0,1fr);border-radius:72px 24px 72px 24px}
+  .card1{min-height:0;padding:14px 16px 14px 0;grid-template-columns:minmax(0,.75fr) minmax(0,1fr)}
+  .card1 .ch{margin:-90px 0 -14px;height:360px}
+  .panel{padding:22px;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border-radius:48px 12px 58px 12px}
+  .panel a{grid-column:1/-1}
+  .it{flex-direction:column;align-items:flex-start;gap:10px;padding:14px;border-radius:32px 12px 32px 12px}
+}
+/* ── Phones: everything in one column ─────────────────────────────────── */
+@media(max-width:600px){
+  .combo{padding:12px;border-radius:56px 22px 56px 22px}
+  .card1{grid-template-columns:minmax(0,1fr);padding:0 12px 4px}
+  .card1 .ch{margin:-82px auto 0;height:280px}
+  .card1 p{margin-bottom:8px}
+  .panel{grid-template-columns:minmax(0,1fr);padding:18px 14px;gap:10px;border-radius:40px 10px 44px 10px}
+  .it{flex-direction:row;align-items:center;gap:12px;padding:7px 18px 7px 7px;border-radius:999px}
+}

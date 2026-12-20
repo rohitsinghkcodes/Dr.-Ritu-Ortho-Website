@@ -1,0 +1,31 @@
+.myths{padding:120px 0 40px;background:var(--bp2);overflow:hidden}
+.wave{position:absolute;left:0;width:100%;height:80px;display:block}
+.wave.t{top:-1px}.wave.b{bottom:-1px;transform:scaleY(-1)}
+.myths .big{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%) rotate(-90deg);font:400 170px/1 var(--font-luckiest-guy),sans-serif;color:var(--p);opacity:.06;pointer-events:none;white-space:nowrap}
+.myths .c{text-align:center}
+.myths .c p{color:var(--soft);margin:0}
+.mg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:30px;position:relative}
+.mcol{display:grid;gap:44px}
+.m{display:flex;gap:14px;align-items:flex-start}
+.mcol:last-child .m{flex-direction:row-reverse;text-align:right}
+.m i{flex:none;width:52px;height:52px;border-radius:16px;background:#fff;color:var(--p);display:grid;place-items:center;font:400 22px var(--font-luckiest-guy),sans-serif;box-shadow:var(--sh);position:relative}
+.m i::after{content:"✓";position:absolute;right:-6px;bottom:-6px;width:20px;height:20px;border-radius:50%;background:var(--yl);color:var(--ink);font:800 11px/20px var(--font-plus-jakarta-sans),sans-serif;text-align:center}
+.m s{display:block;font:700 15px var(--font-plus-jakarta-sans),sans-serif;color:var(--soft);text-decoration-color:var(--p)}
+.m b{display:block;font:400 19px/1.15 var(--font-luckiest-guy),sans-serif;letter-spacing:.5px;margin:2px 0}
+.m span{font-size:14px;color:var(--soft);line-height:1.45}
+.mid{height:460px;position:relative}
+.mid img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:110%;object-fit:contain;filter:drop-shadow(0 20px 20px rgba(80,0,30,.25))}
+.myths .cta{justify-content:center;margin-top:34px}
+@media(max-width:920px){.mg{grid-template-columns:minmax(0,1fr)}.mid{height:360px;order:-1}.mcol:last-child .m{flex-direction:row;text-align:left}.mcol{gap:22px}}
+/* Tablets: Dr. Ritu on top, the four myths in two columns below her */
+@media(min-width:561px) and (max-width:920px){
+  .mg{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px;align-items:start}
+  .mid{grid-column:1/-1}
+}
+/* Phones: shorter waves and picture */
+@media(max-width:560px){
+  .myths{padding-top:84px}
+  .wave{height:48px}
+  .myths .big{font-size:120px}
+  .mid{height:300px}
+}

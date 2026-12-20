@@ -1,0 +1,38 @@
+nav{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wrap;padding-block:8px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);margin-right:auto}
+.logo img{width:44px;height:44px;border-radius:50%;object-fit:cover;object-position:50% 20%;background:var(--bp);border:2px solid var(--p)}
+.logo b{font:400 22px/1 var(--font-luckiest-guy),sans-serif;letter-spacing:1px;color:var(--p);display:block}
+.logo small{display:block;font:600 12px/1.1 var(--font-plus-jakarta-sans),sans-serif;color:var(--soft);margin-top:1px}
+.links{display:flex;gap:2px;overflow-x:auto;max-width:100%;scrollbar-width:none}
+/* flex:none keeps each link at its text width (the global min-width:0 would let them squash into each other) */
+.links a{flex:none;color:var(--ink);text-decoration:none;font:600 15px var(--font-plus-jakarta-sans),sans-serif;padding:10px 12px;border-radius:999px;white-space:nowrap}
+.links a:hover{color:var(--p);background:var(--bp2)}
+/* menu-only parts: the round menu button, and the phone copy of "Book a visit" */
+.burger,.links .mbook{display:none}
+
+/* ── Tablets and phones: the links fold into a drop-down menu ───────────── */
+@media(max-width:960px){
+  nav .wrap{flex-wrap:nowrap;gap:12px;min-height:68px}
+  .links{position:absolute;top:100%;left:0;right:0;display:none;flex-direction:column;gap:2px;padding:10px 22px 22px;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 26px 40px -26px rgba(150,30,80,.45);max-height:calc(100vh - 68px);max-height:calc(100dvh - 68px);overflow-y:auto}
+  nav.open .links{display:flex;animation:menuin .22s ease-out}
+  .links a{font-size:17px;padding:13px 16px;border-radius:14px}
+  .burger{display:grid;place-content:center;gap:5px;flex:none;width:46px;height:46px;padding:0;border:0;border-radius:14px;background:var(--bp);color:var(--p);cursor:pointer;transition:background .2s,color .2s}
+  .burger span{display:block;width:22px;height:2.5px;border-radius:2px;background:currentColor;transition:transform .25s,opacity .2s}
+  nav.open .burger{background:var(--p);color:#fff}
+  nav.open .burger span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+  nav.open .burger span:nth-child(2){opacity:0}
+  nav.open .burger span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+}
+@keyframes menuin{from{opacity:0;transform:translateY(-8px)}}
+
+/* ── Phones: slimmer bar, "Book a visit" moves into the menu ────────────── */
+@media(max-width:560px){
+  nav .wrap{min-height:64px;padding-block:6px}
+  .links{max-height:calc(100vh - 64px);max-height:calc(100dvh - 64px)}
+  .logo img{width:40px;height:40px}
+  .logo b{font-size:20px}
+  nav .nbook{display:none}
+  .links .mbook{display:flex;justify-content:center;margin:12px 6px 4px;min-height:54px;padding:0 22px;border-radius:18px;font:400 18px/1 var(--font-luckiest-guy),sans-serif;color:var(--ink);transform:none}
+  .links .mbook:hover{background:var(--yl);color:var(--ink);transform:scale(1.02)}
+}

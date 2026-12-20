@@ -1,0 +1,39 @@
+.hero{background:var(--p);color:#fff;overflow:hidden;padding-bottom:170px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.95fr);gap:30px;align-items:end;min-height:540px;padding-top:56px;position:relative;z-index:1}
+.hero .txt{align-self:center;padding-bottom:30px}
+.hero h1{font-size:clamp(54px,7.6vw,100px);line-height:.92;margin:0 0 .25em;text-shadow:0 6px 0 rgba(0,0,0,.12)}
+.hero h1 span{color:var(--yl)}
+.hero p{font-size:18px;max-width:30em;opacity:.95;margin:0 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:14px}
+.stage{position:relative;height:520px}
+.stage::before{content:"";position:absolute;left:12%;right:8%;bottom:-10px;height:420px;border-radius:50% 50% 0 0;background:radial-gradient(circle at 50% 60%,rgba(255,255,255,.28),rgba(255,255,255,0) 65%)}
+.stage img{position:absolute;bottom:0;left:50%;margin-left:-160px;width:320px;height:auto;max-height:100%;object-fit:contain}
+.stk{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(0 24px 26px rgba(80,0,30,.35))}
+.hb{position:absolute;background:#fff;color:var(--ink);font:400 16px/1 var(--font-luckiest-guy),sans-serif;letter-spacing:.6px;padding:12px 16px 9px;border-radius:16px;box-shadow:0 12px 24px -10px rgba(0,0,0,.35)}
+.hb::before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--yl);margin-right:8px;vertical-align:1px}
+.bA{left:0;top:62%;transform:rotate(-6deg)}.bB{right:-6px;top:80%;transform:rotate(5deg)}
+@media(max-width:520px){.hb{font-size:13px}.bA{left:0}.stage img{width:250px;margin-left:-125px}}
+.dots{display:none;position:absolute;bottom:-38px;left:50%;transform:translateX(-50%);display:flex;gap:8px}
+.dots button{width:12px;height:12px;border-radius:99px;border:0;background:rgba(255,255,255,.45);cursor:pointer;padding:0;transition:width .25s}
+.dots button[aria-pressed=true]{width:32px;background:#fff}
+.dots button::after{content:"";display:block;width:44px;height:44px;margin:-16px 0 0 -16px}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.stage{height:380px}.hero{padding-bottom:150px}}
+
+/* ── Tablets and phones (one column) ─────────────────────────────────────
+   The heading scales with the screen so its longest word, "construction!"
+   (about 7.2 em wide in Luckiest Guy), always fits on one line. */
+@media(max-width:860px){
+  .hero .wrap{min-height:0;padding-top:40px;gap:6px}
+  .hero .txt{padding-bottom:0}
+  .hero h1{font-size:min(84px,calc((100vw - 48px) / 7.6))}
+}
+/* ── Phones: full-width buttons in every .cta row ────────────────────── */
+@media(max-width:560px){
+  .hero .wrap{padding-top:28px;gap:16px}
+  .hero p{font-size:16.5px;margin-bottom:24px}
+  .stage{height:340px}
+  /* badges higher up, clear of the family card's picture that overlaps the hero */
+  .bA{top:48%}.bB{top:66%}
+  .cta{flex-direction:column;align-items:stretch;gap:16px}
+  .cta .btn{justify-content:center}
+}

@@ -1,0 +1,47 @@
+.week{background:var(--p);color:#fff;padding:84px 0 110px;overflow:hidden}
+.week .wrap{position:relative;z-index:1}
+.wtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px}
+.wtop h2{margin:0}
+.days{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:28px 0 22px}
+.days button{display:flex;align-items:center;gap:10px;padding:7px 10px 7px 7px;text-align:left;border-radius:999px;border:1.5px solid rgba(255,255,255,.55);background:rgba(255,255,255,.08);color:#fff;font:700 15px var(--font-plus-jakarta-sans),sans-serif;cursor:pointer;transition:background .2s,transform .2s;min-height:52px}
+.days button:hover{background:rgba(255,255,255,.18)}
+.days img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:50% 8%;background:#fff;flex:none}
+.days button b{display:block;font:700 15px/1.15 var(--font-plus-jakarta-sans),sans-serif}
+.days button small{display:block;font:500 12px/1.2 var(--font-plus-jakarta-sans),sans-serif;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.days button>span{min-width:0}
+.days button[aria-selected=true]{background:#fff;color:var(--p);border-color:#fff;transform:translateY(-3px);box-shadow:0 12px 20px -10px rgba(0,0,0,.35)}
+.wk{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:10px;align-items:center}
+.wcard{background:#fff;color:var(--ink);border-radius:30px;padding:30px;box-shadow:0 30px 60px -30px rgba(60,0,25,.55)}
+.wcard .sub{display:inline-block;font:700 13px var(--font-plus-jakarta-sans),sans-serif;color:#fff;background:var(--p);border-radius:999px;padding:4px 12px;margin:0 0 10px}
+.wcard h3{font-size:clamp(28px,3.2vw,38px);margin:0 0 10px}
+.wcard .t{margin:0 0 20px;font:700 19px/1.5 var(--font-comic-neue),cursive;color:var(--soft)}
+.ds{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ds div{border-radius:18px;padding:14px 16px 14px 54px;position:relative;font-size:15px;line-height:1.45;min-height:70px}
+.ds b{display:block;font:400 16px var(--font-luckiest-guy),sans-serif;letter-spacing:.5px;margin-bottom:2px}
+.ds i{position:absolute;left:14px;top:14px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:800 14px var(--font-plus-jakarta-sans),sans-serif;font-style:normal;color:#fff}
+.ds .y{background:#dff5ee}.ds .y i{background:#2bb5a8}.ds .y b{color:#13806f}
+.ds .n{background:var(--bp)}.ds .n i{background:var(--p)}.ds .n b{color:var(--pd)}
+.wnav{display:flex;align-items:center;gap:12px;margin-top:22px;padding-top:18px;border-top:1px dashed var(--line)}
+.wnav button{width:44px;height:44px;border-radius:50%;border:0;background:var(--yl);color:var(--ink);cursor:pointer;display:grid;place-items:center;box-shadow:0 4px 0 var(--yld)}
+.wnav button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--yld)}
+.wnav svg{width:20px;height:20px}
+.wnav .bar{flex:1;height:8px;border-radius:99px;background:var(--bp);overflow:hidden}
+.wnav .bar i{display:block;height:100%;background:var(--p);border-radius:99px;transition:width .35s}
+.wnav span{font:700 14px var(--font-plus-jakarta-sans),sans-serif;color:var(--soft);white-space:nowrap}
+.wch{height:440px;position:relative}
+.wch img{position:absolute;bottom:0;left:50%;transform:translateX(-50%);height:100%;width:auto;max-width:115%;object-fit:contain}
+/* Tablets: day tabs in two rows of three; a slimmer character beside the card */
+@media(max-width:980px){.days{grid-template-columns:repeat(3,minmax(0,1fr))}.wk{grid-template-columns:minmax(0,1fr) 220px}.wch{height:380px}}
+/* Small tablets: the character moves above the card */
+@media(max-width:699px){.wk{grid-template-columns:minmax(0,1fr)}.wch{height:300px;order:-1}.week{padding:70px 0 100px}}
+/* Phones: day tabs in three rows of two, so every day name fits */
+@media(max-width:560px){
+  .ds{grid-template-columns:minmax(0,1fr)}
+  .days{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:22px 0 18px}
+  .days button{font-size:14px;gap:8px;padding:6px 10px 6px 6px}
+  .days img{width:38px;height:38px}
+  .wcard{padding:22px;border-radius:24px}
+  .wch{height:250px}
+  .wnav{gap:10px}
+  .week{padding:64px 0 90px}
+}

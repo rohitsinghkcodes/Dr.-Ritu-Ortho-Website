@@ -1,0 +1,44 @@
+/* .soc (social icons) and footer .soc are used by the footer */
+.book{padding:90px 0 clamp(230px,38vw,410px);background:var(--bp2)}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:start}
+.book p.i{color:var(--soft)}
+.brow{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:16px;align-items:end}
+.brow img{width:150px;height:auto;margin-bottom:-24px;position:relative;z-index:1;filter:drop-shadow(0 14px 14px rgba(80,0,30,.2))}
+.contact{margin-top:0;position:relative;border-radius:24px;background:#fff;box-shadow:var(--sh);padding:6px 22px}
+.contact div{display:flex;gap:12px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.contact div:last-child{border:0}
+.cl{color:var(--ink);font-weight:700;text-decoration:none;overflow-wrap:anywhere}.cl:hover{color:var(--p);text-decoration:underline}
+.contact b{width:5em;flex:none;font:700 14px var(--font-plus-jakarta-sans),sans-serif;color:var(--p)}
+.contact div{align-items:center}
+.contact i{flex:none;width:38px;height:38px;border-radius:12px;background:var(--bp2);color:var(--p);display:grid;place-items:center;box-shadow:0 6px 14px -8px rgba(150,30,80,.5)}
+.contact i svg{width:20px;height:20px}
+.follow{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:18px}
+.follow>span{font:400 18px var(--font-luckiest-guy),sans-serif;letter-spacing:.6px}
+.soc{display:flex;gap:10px}
+.soc a{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--p);color:#fff;transition:transform .2s,background .2s;box-shadow:0 8px 16px -8px rgba(150,30,80,.6)}
+.soc a:hover{transform:translateY(-3px) rotate(-4deg);background:var(--pd)}
+.soc svg{width:21px;height:21px}
+footer .soc a{background:rgba(255,255,255,.16);box-shadow:none}footer .soc a:hover{background:var(--yl);color:var(--ink)}
+form{background:#fff;border-radius:30px;box-shadow:var(--sh);padding:30px;display:grid;gap:16px}
+form .btn{justify-content:center;width:calc(100% - 12px);margin:6px auto 0;transform:none}form .btn:hover{transform:scale(1.02)}
+form h3{font-size:28px;margin:0}
+label{font:600 14px var(--font-plus-jakarta-sans),sans-serif;display:grid;gap:6px;color:var(--soft)}
+input,select,textarea{font:16px var(--font-plus-jakarta-sans),sans-serif;padding:13px 16px;border:1.5px solid var(--line);border-radius:14px;background:var(--bp2);color:var(--ink);min-height:50px}
+input:focus,select:focus,textarea:focus{border-color:var(--p);background:#fff;outline:none;box-shadow:0 0 0 4px rgba(215,57,115,.15)}
+textarea{min-height:104px;resize:vertical}
+
+.thanks{display:none;background:#dff5ee;border-radius:14px;padding:14px;font-weight:600}
+@media(max-width:920px){.book .wrap{grid-template-columns:minmax(0,1fr);gap:36px}.book{padding-top:72px}}
+/* Phones: smaller Dr. Ritu; in the contact card the label sits above its
+   value, so a phone number or the email address gets the full width */
+@media(max-width:560px){
+  .book{padding-top:64px}
+  .brow{grid-template-columns:minmax(0,1fr) 104px;gap:10px}
+  .brow img{width:104px;margin-bottom:-16px}
+  .contact{padding:4px 16px}
+  .contact div{display:grid;grid-template-columns:38px minmax(0,1fr);column-gap:12px;row-gap:1px}
+  .contact i{grid-row:span 2}
+  .contact b{width:auto;font-size:13px;line-height:1.2}
+  form{padding:22px 18px;border-radius:24px}
+  form h3{font-size:24px}
+}

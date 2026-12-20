@@ -1,0 +1,87 @@
+/* Game pop-up (#game) and the floating game button (.fab) */
+#game{border:0;padding:0;width:min(600px,94vw);max-height:94vh;border-radius:32px;background:linear-gradient(180deg,#fff,#fff8e6);box-shadow:0 40px 80px -30px rgba(60,0,25,.6);overflow:auto}
+#game[open]{animation:gpop .4s cubic-bezier(.3,1.4,.5,1)}@keyframes gpop{from{transform:scale(.9);opacity:0}}
+.ghead{display:flex;align-items:center;gap:14px;padding:22px 26px 6px}
+.ghead h2{font-size:clamp(26px,3.4vw,38px);margin:0;flex:1}
+.ghead p{margin:0;color:var(--soft);font-size:14px}
+.gx{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--p);color:#fff;cursor:pointer;display:grid;place-items:center}
+.gx svg{width:20px;height:20px}
+.ginner{padding:12px 26px 28px}
+.board{background:#fff;border-radius:32px;box-shadow:var(--sh);padding:24px;position:relative;overflow:hidden}
+.hud{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.hud .chip{display:flex;align-items:center;gap:8px;background:var(--bp2);border-radius:999px;padding:7px 14px;font:700 14px var(--font-plus-jakarta-sans),sans-serif}
+.hud .chip b{font:400 18px/1 var(--font-luckiest-guy),sans-serif;color:var(--p);letter-spacing:.5px}
+.hud .chip.st b{color:#e07a00}
+.segs{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;flex:1 1 100%}
+.segs i{height:8px;border-radius:99px;background:var(--line);transition:background .3s}
+.segs i.ok{background:#2bb5a8}.segs i.no{background:var(--p)}.segs i.cur{background:var(--yl)}
+.arena{position:relative;height:300px;display:grid;place-items:center;margin:8px 0 6px;touch-action:pan-y}
+.arena .hint{position:absolute;top:50%;transform:translateY(-50%);font:400 15px var(--font-luckiest-guy),sans-serif;letter-spacing:.6px;opacity:.35;pointer-events:none}
+.arena .hl{left:4px;color:var(--p)}.arena .hr{right:4px;color:#13806f}
+.fcard{width:min(280px,76%);height:280px;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:0 26px 40px -24px rgba(80,0,30,.45);position:relative;transition:transform .35s cubic-bezier(.3,1.3,.5,1),opacity .3s;background:var(--c,#ffe3ee)}
+.fcard.drag{transition:none;cursor:grabbing}
+.fcard::before,.fcard::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.45)}
+.fcard::before{width:90px;height:90px;top:-20px;right:-20px}.fcard::after{width:50px;height:50px;bottom:16px;left:-12px}
+.fcard .tg{font:700 12px var(--font-plus-jakarta-sans),sans-serif;background:rgba(255,255,255,.75);border-radius:999px;padding:4px 12px;margin-bottom:10px;position:relative}
+.fcard .nm{font:400 clamp(30px,4vw,40px)/1.05 var(--font-luckiest-guy),sans-serif;letter-spacing:.8px;color:var(--ink);position:relative}
+.fcard .q{font:700 15px var(--font-comic-neue),cursive;color:var(--soft);margin-top:10px;position:relative}
+.fcard .stamp{position:absolute;top:18px;font:400 22px/1 var(--font-luckiest-guy),sans-serif;letter-spacing:1px;padding:8px 12px 5px;border:3px solid;border-radius:12px;opacity:0;transition:opacity .15s}
+.fcard .s1{left:16px;color:#13806f;transform:rotate(-12deg)}.fcard .s2{right:16px;color:var(--p);transform:rotate(12deg)}
+/* Food picture (foods with an img in gameData): tag, picture, name, question.
+   The picture never takes the pointer, so the whole card still drags. */
+.fcard .stamp{z-index:2}
+.fcard .fimg{display:block;flex:none;height:110px;width:auto;max-width:100%;object-fit:contain;margin:0 0 8px;position:relative;pointer-events:none;-webkit-user-drag:none;filter:drop-shadow(0 10px 10px rgba(80,0,30,.2))}
+.fcard.has-img .tg{margin-bottom:8px}
+.fcard.has-img .nm{font-size:clamp(26px,2.8vw,32px)}
+.fcard.has-img .q{margin-top:6px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.acts button{font:400 20px/1 var(--font-luckiest-guy),sans-serif;letter-spacing:.8px;border:0;border-radius:18px;padding:18px 12px 15px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:10px;transition:transform .12s}
+.acts button:active{transform:translateY(4px)}
+.acts .no{background:var(--p);color:#fff;box-shadow:0 6px 0 var(--pd)}
+.acts .ok{background:#2bb5a8;color:#fff;box-shadow:0 6px 0 #1b8a80}
+.acts svg{width:22px;height:22px}
+.fb{min-height:52px;margin-top:16px;border-radius:16px;padding:12px 16px;font:700 16px/1.4 var(--font-comic-neue),cursive;background:var(--bp2);color:var(--soft);text-align:center}
+.fb.good{background:#dff5ee;color:#0f6f63}.fb.bad{background:#ffe3ee;color:var(--pd)}
+.end{position:absolute;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;z-index:3}
+.end.on{display:flex}
+.end .big{font:400 64px/1 var(--font-luckiest-guy),sans-serif;color:var(--p)}
+.end h3{margin:8px 0 6px;font-size:28px}
+.end p{color:var(--soft);margin:0 0 16px}
+.cheat{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:440px;margin-bottom:18px;text-align:left}
+.cheat div{border-radius:16px;padding:12px 14px;font-size:13.5px;line-height:1.5}
+.cheat b{display:block;font:400 15px var(--font-luckiest-guy),sans-serif;letter-spacing:.5px}
+.cheat .y{background:#dff5ee;color:#0f6f63}.cheat .n{background:#ffe3ee;color:var(--pd)}
+@media(max-width:820px){.ghead{padding:18px 18px 4px}.ginner{padding:8px 16px 20px}.arena{height:290px}}
+/* Phones: the pop-up fills the screen and everything is a size smaller, so
+   the food card and both answer buttons fit with little scrolling */
+@media(max-width:560px){
+  #game{width:calc(100vw - 16px);max-height:calc(100vh - 16px);max-height:calc(100dvh - 16px);border-radius:24px}
+  .ghead{padding:14px 14px 2px;gap:10px;align-items:flex-start}
+  .ghead .tag{margin-bottom:8px}
+  .ghead p{font-size:13px}
+  .gx{width:42px;height:42px}
+  .ginner{padding:6px 10px 12px}
+  .board{padding:14px;border-radius:24px}
+  .hud{gap:6px;margin-bottom:10px}
+  .hud .chip{padding:5px 10px;font-size:13px}
+  .arena{height:214px;margin:4px 0}
+  .fcard{width:min(230px,74%);height:200px;border-radius:22px;padding:12px 14px}
+  .fcard .fimg{height:80px;margin-bottom:6px}
+  .fcard.has-img .tg{margin-bottom:6px}
+  .fcard.has-img .nm{font-size:26px}
+  .fcard.has-img .q{margin-top:4px;font-size:14px}
+  .acts{gap:10px}
+  .acts button{font-size:18px;padding:15px 10px 12px}
+  .fb{margin-top:12px;min-height:46px;padding:10px 12px;font-size:15px}
+  .end{padding:16px;justify-content:safe center;overflow-y:auto}
+  .end .big{font-size:52px}
+  .end h3{font-size:24px}
+  .cheat{grid-template-columns:minmax(0,1fr)}
+}
+
+.fab{position:fixed;right:18px;bottom:18px;z-index:40;display:flex;align-items:center;gap:10px;padding:6px 18px 6px 6px;border:0;border-radius:999px;background:var(--yl);color:var(--ink);font:400 15px/1.05 var(--font-luckiest-guy),sans-serif;letter-spacing:.5px;text-align:left;cursor:pointer;box-shadow:0 6px 0 var(--yld),0 18px 30px -12px rgba(0,0,0,.35);animation:fabw 3s ease-in-out infinite}
+.fab img{width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 4%;background:#fff;border:3px solid #fff}
+.fab:hover{transform:translateY(-3px)}
+@keyframes fabw{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-6deg)}96%{transform:rotate(5deg)}}
+@media(max-width:560px){.fab span{display:none}.fab{padding:6px}}
+.gtease{display:inline-flex;align-items:center;gap:10px}
