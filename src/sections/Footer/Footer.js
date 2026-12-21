@@ -1,8 +1,12 @@
 import "./Footer.css";
 import Logo from "../../components/Logo/Logo";
 
-// Footer (#family): the cartoon family standing on the pink hill, logo,
-// links, LinkedIn and Instagram. The .soc icon styles are in BookVisit.css.
+// Footer (#family): the cartoon family standing on the pink hill; a row with
+// the logo and the LinkedIn / Instagram icons; then a thin separator line and
+// the right-aligned copyright row at the very bottom. The base .soc icon
+// styles are in BookVisit.css (Footer.css makes them smaller and outlined).
+// The floating game button (BracesGame) hides while this footer is on screen,
+// so it never covers the icons or the copyright.
 const Footer = () => {
   return (
     <footer id="family">
@@ -23,15 +27,9 @@ const Footer = () => {
         loading="lazy"
         alt="Dr. Ritu surrounded by a big cartoon family, from grandparents to kids in braces"
       />
-      <div className="wrap">
+      {/* logo | social icons */}
+      <div className="wrap ftop">
         <Logo />
-        <div className="fl">
-          <a href="#plan">Smile plan</a>
-          <a href="#services">Treatments</a>
-          <a href="#week">Smile tips</a>
-          <a href="#faq">FAQ</a>
-          <a href="#book">Book a visit</a>
-        </div>
         <div className="soc">
           <a href="https://www.linkedin.com/in/dr-ritu-kumari-313530281/" aria-label="Dr. Ritu on LinkedIn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -49,7 +47,12 @@ const Footer = () => {
             </svg>
           </a>
         </div>
-        <p>Different smiles, same care. © 2026 Dr. Ritu Kumari</p>
+      </div>
+      {/* separator line, then the copyright row flush with the bottom of the page */}
+      <div className="wrap">
+        <p className="fbar">
+          <span>© 2026 Dr. Ritu Kumari.</span> <span>All rights reserved.</span>
+        </p>
       </div>
     </footer>
   );

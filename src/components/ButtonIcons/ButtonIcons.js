@@ -1,5 +1,7 @@
 // Icons of the yellow .btn buttons: the star before the label (.bs) and the
-// arrow after it (.ba). Used as <a className="btn"><StarIcon /><span>…</span><ArrowIcon /></a>.
+// angular (chevron) arrow after it (.ba). Used as
+// <a className="btn"><StarIcon /><span>…</span><ArrowIcon /></a>.
+// The nav's "Book a visit" button uses neither.
 
 export const StarIcon = () => (
   <svg
@@ -22,11 +24,11 @@ export const ArrowIcon = () => (
     viewBox="0 0 24 24"
     fill="none"
     stroke="currentColor"
-    strokeWidth="2.8"
+    strokeWidth="3"
     strokeLinecap="round"
     strokeLinejoin="round"
     aria-hidden="true"
   >
-    <path d="M5 12h14M13 6l6 6-6 6" />
+    <path d="M9 5l7 7-7 7" />
   </svg>
 );

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useReducer, useRef } from "react";
+import { useCallback, useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
 import "./BracesGame.css";
 import { useGame } from "../../context/GameContext";
 import { ArrowIcon, StarIcon } from "../../components/ButtonIcons/ButtonIcons";
@@ -73,6 +73,17 @@ const BracesGame = () => {
   const dragRef = useRef({ startX: null, dx: 0 });
   const timerRef = useRef(null);
   const preloadedRef = useRef(false); // food pictures already fetched
+  const [fabAway, setFabAway] = useState(false); // floating button hidden over the footer
+
+  // The floating button steps aside while the footer is on screen, so it
+  // never covers the footer's social icons or its right-aligned copyright
+  useEffect(() => {
+    const footer = document.querySelector("footer");
+    if (!footer || !("IntersectionObserver" in window)) return undefined;
+    const observer = new IntersectionObserver(([entry]) => setFabAway(entry.isIntersecting));
+    observer.observe(footer);
+    return () => observer.disconnect();
+  }, []);
 
   const food = foodsData[game.order[game.index]];
   const [endTitle, endText] = endMessage(game.score);
@@ -318,7 +329,7 @@ const BracesGame = () => {
         </div>
       </dialog>
 
-      <button type="button" className="fab" id="fab" aria-haspopup="dialog" onClick={openGame}>
+      <button type="button" className={fabAway ? "fab away" : "fab"} id="fab" aria-haspopup="dialog" onClick={openGame}>
         <img src="/img/food-kid.webp" alt="" />
         <span>
           Play the

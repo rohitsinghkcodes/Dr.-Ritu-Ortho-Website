@@ -1,16 +1,22 @@
-footer{position:relative;margin-top:0;background:var(--p);color:#fff;padding:20px 0 34px}
+footer{position:relative;margin-top:0;background:var(--p);color:#fff;padding-top:20px}
 footer .crowd{position:absolute;left:50%;bottom:calc(100% - 40px);transform:translateX(-50%);width:min(900px,94%);height:auto;z-index:1;filter:drop-shadow(0 -6px 16px rgba(80,0,30,.15))}
 footer svg.fw{position:absolute;left:0;bottom:calc(100% - 1px);width:100%;height:clamp(60px,9vw,110px);display:block}
-footer .wrap{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between;align-items:center;padding-top:30px}
+footer .wrap{position:relative;z-index:2}
+
+/* ── Top row: logo | social icons ──────────────────────────────────────── */
+.ftop{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:34px;padding-bottom:24px}
+footer .logo{margin-right:0}
 footer .logo b{color:#fff}footer .logo small{color:#ffd6e5}footer .logo img{border-color:#fff}
-footer .fl{display:flex;flex-wrap:wrap;gap:4px 18px}
-footer .fl a{color:#fff;text-decoration:none;font:600 14px var(--font-plus-jakarta-sans),sans-serif;opacity:.9}
-footer p{width:100%;margin:10px 0 0;font-size:13px;opacity:.8;text-align:center}
-/* Phones: everything centred; extra room at the bottom so the floating game
-   button never covers the copyright line */
+/* small outlined icons (the base .soc styles are in BookVisit.css) */
+footer .ftop .soc{gap:8px}
+footer .ftop .soc a{width:36px;height:36px;border-radius:11px;background:transparent;border:1.5px solid rgba(255,255,255,.45);box-shadow:none}
+footer .ftop .soc a:hover{background:var(--yl);border-color:var(--yl);color:var(--ink)}
+footer .ftop .soc svg{width:16px;height:16px}
+
+/* ── Bottom: separator line and the right-aligned copyright, no space below ─ */
+.fbar{margin:0;padding:13px 0 14px;border-top:1px solid rgba(255,255,255,.28);text-align:right;font:500 13px/1.4 var(--font-plus-jakarta-sans),sans-serif;color:rgba(255,255,255,.82)}
+
 @media(max-width:560px){
-  footer{padding-bottom:96px}
-  footer .wrap{flex-direction:column;align-items:center;text-align:center;gap:16px}
-  footer .logo{margin-right:0}
-  footer .fl{justify-content:center;gap:6px 16px}
+  .ftop{padding-top:30px;padding-bottom:20px}
+  .fbar{padding:12px 0 13px;font-size:12.5px}
 }

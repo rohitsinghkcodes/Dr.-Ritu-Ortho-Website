@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from "react";
 import "./Nav.css";
 import Logo from "../../components/Logo/Logo";
-import { ArrowIcon, StarIcon } from "../../components/ButtonIcons/ButtonIcons";
 
 const LINKS = [
   ["#plan", "Smile plan"],
@@ -67,15 +66,12 @@ const Nav = () => {
           ))}
           {/* phones only: the bar has no room for the button, so it sits at the end of the menu */}
           <a className="btn mbook" href="#book" onClick={close}>
-            <StarIcon />
             <span>Book a visit</span>
-            <ArrowIcon />
           </a>
         </div>
+        {/* plain label, no star or arrow */}
         <a className="btn nbook" href="#book">
-          <StarIcon />
           <span>Book a visit</span>
-          <ArrowIcon />
         </a>
         <button
           ref={toggleRef}

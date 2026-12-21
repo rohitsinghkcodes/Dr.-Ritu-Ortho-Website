@@ -84,4 +84,8 @@
 .fab:hover{transform:translateY(-3px)}
 @keyframes fabw{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-6deg)}96%{transform:rotate(5deg)}}
 @media(max-width:560px){.fab span{display:none}.fab{padding:6px}}
+/* Hidden while the footer is on screen (BracesGame.js). It slides with the
+   separate translate property, because the fabw wiggle animates transform. */
+.fab{transition:opacity .25s,translate .3s,visibility .3s}
+.fab.away{opacity:0;translate:0 30px;visibility:hidden;pointer-events:none}
 .gtease{display:inline-flex;align-items:center;gap:10px}

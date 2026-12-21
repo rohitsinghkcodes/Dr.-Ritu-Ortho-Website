@@ -8,6 +8,8 @@ nav .wrap{display:flex;align-items:center;gap:16px;min-height:72px;flex-wrap:wra
 /* flex:none keeps each link at its text width (the global min-width:0 would let them squash into each other) */
 .links a{flex:none;color:var(--ink);text-decoration:none;font:600 15px var(--font-plus-jakarta-sans),sans-serif;padding:10px 12px;border-radius:999px;white-space:nowrap}
 .links a:hover{color:var(--p);background:var(--bp2)}
+/* "Book a visit" has no star or arrow here, so even padding on both sides */
+nav .nbook{padding:0 20px}
 /* menu-only parts: the round menu button, and the phone copy of "Book a visit" */
 .burger,.links .mbook{display:none}
 
