@@ -31,7 +31,7 @@ const Footer = () => {
       <div className="wrap ftop">
         <Logo />
         <div className="soc">
-          <a href="https://www.linkedin.com/in/dr-ritu-kumari-313530281/" aria-label="Dr. Ritu on LinkedIn">
+          <a href="https://www.linkedin.com/in/dr-ritu-kumari/" aria-label="Dr. Ritu on LinkedIn">
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path
                 fill="currentColor"
